@@ -1,0 +1,30 @@
+{
+  "name": "mrhagerf",
+  "version": "1.0.0",
+  "private": false,
+  "description": "A modern single-page personal website for Maximilian Hagerf.",
+  "type": "module",
+  "packageManager": "pnpm@10.12.1",
+  "scripts": {
+    "build": "rm -rf dist && mkdir -p dist/assets && cp src/index.html dist/index.html && cp src/assets/* dist/assets/ && tailwindcss -i src/styles.css -o dist/assets/styles.css --minify",
+    "dev": "pnpm build && pnpm preview",
+    "preview": "serve -s dist -l ${PORT:-3000}",
+    "start": "serve -s dist -l ${PORT:-3000}"
+  },
+  "keywords": [
+    "personal-website",
+    "portfolio",
+    "tailwindcss",
+    "dokploy",
+    "static-site"
+  ],
+  "author": "Maximilian Hagerf",
+  "license": "MIT",
+  "dependencies": {
+    "serve": "^14.2.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.8",
+    "tailwindcss": "^4.1.8"
+  }
+}
